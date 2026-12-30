@@ -52,6 +52,7 @@ targets:
     workspace:
       host: https://adb-1430000366811815.15.azuredatabricks.net
       profile: prd
+      root_path: /Workspace/Users/joao.cardoso@profarma.com.br/.bundle/${bundle.name}/${bundle.target}
     variables:
       app_name: "ontos-prd"
       sql_warehouse_id: "4441db350e7e543f"
@@ -60,4 +61,4 @@ targets:
       volume_name: "app_files"
       lakebase_project_id: "ontos-db-prd"
       lakebase_display_name: "Ontos Metadata DB (PRD)"
-      lakebase_database_id: "<PREENCHER_APOS_BOOTSTRAP>"
+      lakebase_database_id: "db-iy9d-avxzicdmj8"
