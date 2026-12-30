@@ -1,6 +1,6 @@
 resources:
   postgres_projects:
     ontos_db:
-      project_id: "ontos-db"
-      display_name: "Ontos Metadata DB"
+      project_id: ${var.lakebase_project_id}
+      display_name: ${var.lakebase_display_name}
       pg_version: 17

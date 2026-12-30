@@ -13,18 +13,22 @@ sync:
     - "ontos_src/src/e2e/**"
 
 variables:
+  app_name:
+    description: "Nome do Databricks App"
   sql_warehouse_id:
-    description: "ID do SQL Warehouse 2X-Small do workspace (obtenha com: databricks warehouses list --profile dev)"
-    default: "7c2938e49b1b84b7"
+    description: "ID do SQL Warehouse"
   catalog_name:
     description: "Catálogo no Unity Catalog"
-    default: "dev"
   schema_name:
     description: "Schema da aplicação no Unity Catalog"
-    default: "ontos_app"
   volume_name:
     description: "Volume para anexos e audit logs do Ontos"
-    default: "files_app"
+  lakebase_project_id:
+    description: "project_id do projeto Lakebase Postgres"
+  lakebase_display_name:
+    description: "Nome amigável do projeto Lakebase Postgres"
+  lakebase_database_id:
+    description: "database_id retornado por `databricks postgres list-databases`"
 
 targets:
   dev:
@@ -33,3 +37,27 @@ targets:
     workspace:
       host: https://dbc-23fb7e10-c816.cloud.databricks.com
       profile: dev
+    variables:
+      app_name: "ontos-dev"
+      sql_warehouse_id: "7c2938e49b1b84b7"
+      catalog_name: "dev"
+      schema_name: "ontos_app"
+      volume_name: "files_app"
+      lakebase_project_id: "ontos-db"
+      lakebase_display_name: "Ontos Metadata DB"
+      lakebase_database_id: "db-d5t4-3balswn9xq"
+
+  prd:
+    mode: production
+    workspace:
+      host: https://adb-1430000366811815.15.azuredatabricks.net
+      profile: prd
+    variables:
+      app_name: "ontos-prd"
+      sql_warehouse_id: "4441db350e7e543f"
+      catalog_name: "prd"
+      schema_name: "app_ontos"
+      volume_name: "app_files"
+      lakebase_project_id: "ontos-db-prd"
+      lakebase_display_name: "Ontos Metadata DB (PRD)"
+      lakebase_database_id: "<PREENCHER_APOS_BOOTSTRAP>"

@@ -1,25 +1,22 @@
-# ATENÇÃO: Renomeie este arquivo para `ontos_app.yml` SOMENTE na Fase 6,
-# após:
-#   1. Criar o projeto Lakebase `ontos-db` (Fase 5)
-#   2. Rodar `sql/01_lakebase_init.sql` na branch `production` (Fase 5)
-#   3. Clonar o repositório oficial em `ontos_src/` (Fase 6)
-#
-# Exemplo:
-#   mv resources/ontos_app.yml.template resources/ontos_app.yml
+# ATENÇÃO: Use este arquivo como `resources/ontos_app.yml` SOMENTE após:
+#   1. Criar o projeto Lakebase `${var.lakebase_project_id}` com `databricks bundle deploy -t <target>`
+#   2. Rodar `sql/01_lakebase_init.sql` na branch `production`
+#   3. Preencher `lakebase_database_id` no target correspondente em `databricks.yml`
+#      (pegue o valor de `database_id` em:
+#       databricks postgres list-databases projects/<project_id>/branches/production --profile <target>)
 
 resources:
   apps:
     ontos:
-      name: "ontos-dev"
+      name: ${var.app_name}
       description: "Ontos - Business Catalog for Unity Catalog"
       source_code_path: ../ontos_src/src
       resources:
         - name: "postgres"
           description: "Lakebase database for Ontos metadata"
           postgres:
-            branch: "projects/ontos-db/branches/production"
-            # Use o campo `name` retornado por: databricks postgres list-databases projects/ontos-db/branches/production --profile dev
-            database: "projects/ontos-db/branches/production/databases/db-d5t4-3balswn9xq"
+            branch: "projects/${var.lakebase_project_id}/branches/production"
+            database: "projects/${var.lakebase_project_id}/branches/production/databases/${var.lakebase_database_id}"
             permission: "CAN_CONNECT_AND_CREATE"
         - name: "sql-warehouse"
           description: "SQL warehouse for querying datasets"
