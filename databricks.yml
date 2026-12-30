@@ -7,7 +7,7 @@ include:
 variables:
   sql_warehouse_id:
     description: "ID do SQL Warehouse 2X-Small do workspace (obtenha com: databricks warehouses list --profile dev)"
-    default: "<COLE_AQUI_O_ID_DO_WAREHOUSE>"
+    default: "7c2938e49b1b84b7"
   catalog_name:
     description: "Catálogo no Unity Catalog"
     default: "dev"
