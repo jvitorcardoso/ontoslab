@@ -191,13 +191,12 @@ resources:
                permission: "WRITE_VOLUME"
          user_api_scopes:
            - "sql"
-           - "files.files"
-           - "dashboards.genie"
+           - "files"
+           - "genie"
            - "catalog.connections"
            - "catalog.catalogs:read"
            - "catalog.schemas:read"
            - "catalog.tables:read"
-           - "unity-catalog"
    ```
 
 > [!TIP]
