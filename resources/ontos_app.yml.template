@@ -12,7 +12,7 @@ resources:
     ontos:
       name: "ontos-dev"
       description: "Ontos - Business Catalog for Unity Catalog"
-      source_code_path: ./ontos_src/src
+      source_code_path: ../ontos_src/src
       resources:
         - name: "postgres"
           description: "Lakebase database for Ontos metadata"
