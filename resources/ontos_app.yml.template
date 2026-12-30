@@ -1,0 +1,42 @@
+# ATENÇÃO: Renomeie este arquivo para `ontos_app.yml` SOMENTE na Fase 6,
+# após:
+#   1. Criar o projeto Lakebase `ontos-db` (Fase 5)
+#   2. Rodar `sql/01_lakebase_init.sql` na branch `production` (Fase 5)
+#   3. Clonar o repositório oficial em `ontos_src/` (Fase 6)
+#
+# Exemplo:
+#   mv resources/ontos_app.yml.template resources/ontos_app.yml
+
+resources:
+  apps:
+    ontos:
+      name: "ontos-dev"
+      description: "Ontos - Business Catalog for Unity Catalog"
+      source_code_path: ./ontos_src/src
+      resources:
+        - name: "postgres"
+          description: "Lakebase database for Ontos metadata"
+          postgres:
+            branch: "projects/ontos-db/branches/production"
+            database: "app_ontos"
+            permission: "CAN_CONNECT_AND_CREATE"
+        - name: "sql-warehouse"
+          description: "SQL warehouse for querying datasets"
+          sql_warehouse:
+            id: ${var.sql_warehouse_id}
+            permission: "CAN_USE"
+        - name: "volume"
+          description: "Volume for attachments and audit logs"
+          uc_securable:
+            securable_type: "VOLUME"
+            securable_full_name: "${var.catalog_name}.${var.schema_name}.${var.volume_name}"
+            permission: "WRITE_VOLUME"
+      user_api_scopes:
+        - "sql"
+        - "files.files"
+        - "dashboards.genie"
+        - "catalog.connections"
+        - "catalog.catalogs:read"
+        - "catalog.schemas:read"
+        - "catalog.tables:read"
+        - "unity-catalog"

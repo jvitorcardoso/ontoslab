@@ -1,0 +1,27 @@
+bundle:
+  name: ontoslab
+
+include:
+  - resources/*.yml
+
+variables:
+  sql_warehouse_id:
+    description: "ID do SQL Warehouse 2X-Small do workspace (obtenha com: databricks warehouses list --profile dev)"
+    default: "<COLE_AQUI_O_ID_DO_WAREHOUSE>"
+  catalog_name:
+    description: "Catálogo no Unity Catalog"
+    default: "dev"
+  schema_name:
+    description: "Schema da aplicação no Unity Catalog"
+    default: "ontos_app"
+  volume_name:
+    description: "Volume para anexos e audit logs do Ontos"
+    default: "files_app"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-23fb7e10-c816.cloud.databricks.com
+      profile: dev

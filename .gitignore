@@ -1,0 +1,21 @@
+# Databricks Asset Bundles state
+.databricks/
+
+# Repositório oficial do Ontos (clonado localmente para deploy, não versionar dentro do ontoslab)
+ontos_src/
+
+# Variáveis de ambiente e segredos
+.env
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node
+node_modules/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
