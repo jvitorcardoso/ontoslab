@@ -18,7 +18,8 @@ resources:
           description: "Lakebase database for Ontos metadata"
           postgres:
             branch: "projects/ontos-db/branches/production"
-            database: "projects/ontos-db/branches/production/databases/app_ontos"
+            # Use o campo `name` retornado por: databricks postgres list-databases projects/ontos-db/branches/production --profile dev
+            database: "projects/ontos-db/branches/production/databases/db-d5t4-3balswn9xq"
             permission: "CAN_CONNECT_AND_CREATE"
         - name: "sql-warehouse"
           description: "SQL warehouse for querying datasets"
