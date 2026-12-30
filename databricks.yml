@@ -4,6 +4,14 @@ bundle:
 include:
   - resources/*.yml
 
+sync:
+  include:
+    - "ontos_src/src/**"
+  exclude:
+    - "ontos_src/src/frontend/node_modules/**"
+    - "ontos_src/**/__pycache__/**"
+    - "ontos_src/src/e2e/**"
+
 variables:
   sql_warehouse_id:
     description: "ID do SQL Warehouse 2X-Small do workspace (obtenha com: databricks warehouses list --profile dev)"
